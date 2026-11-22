@@ -1,0 +1,75 @@
+Payment gateway:
+User enters amt and target user
+Selects payment mode 
+makes the payment, the money is credited and debited as required 
+both the users are notified, and credited back is some failures happen
+
+
+functional requirements:
+user should be able to pay other users bank , via card/upi
+idempotent transfer of money should take place
+both users should be notified about debit/credit
+handle failures in case of money debit/credit [Refunds]
+
+non functional requirements:
+high consistentcy (over A) in money transfer
+low latency money transfer (<=2s)
+idempotency in bank transfers 
+security and compliance
+
+scale:
+DAU: 10M
+Total transactions: 100M
+t/sec= 100^8/19^5= 10^3 t/sec
+
+T/SEC= 
+
+core entities:
+user
+Bank account
+Transaction
+Ledger table: (mnaintains track of all the transactions made)
+
+API:
+
+POST /register
+
+{
+	userid,
+	bankdetails ....
+}
+POST /payments/
+{
+    headers:
+    authorization header: bearertoken,
+    idempotency-key:<>
+
+    body:
+    {
+        ...
+    }
+}
+
+GET /payments/{id} -> get status of payment id 
+
+POST /payments/{id}/refunds -> issue a refund 
+
+
+HLD:
+
+PCI DSS (Payment Card Industry Data Security Standard) is a global set of mandatory security rules
+Ex:
+• Secure Network: Protect systems with strong firewalls and replace all vendor default passwords.
+• Protect Card Data: Encrypt card numbers when sending them over the internet (HTTPS/TLS) and
+ if stored on disk. Never store CVV codes, PINs, or magnetic stripe data after a transaction finishes.
+
+
+The main thing in the design is to store the card details acc to PCI compliance, bypass the Gateway completely, instead have a separtate svc 
+to encrypt, tokenize the card and store it in a separate db .
+This svc returns a tokenied non sensitive string and our main payment svc only sees this token,
+
+
+We'll have reconcialltion workers which will run periodically to match the actual bank statements with the ledger transactions,mark them as completed and issue 
+async refunds if needed 
+
+
