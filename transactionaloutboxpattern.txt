@@ -1,0 +1,8 @@
+This is used when a service needs to perform multiple things like update a db, push corresponding event in Kafka etc
+
+This guarantees that a committed message doesnot lose its corresponding event 
+
+The solution is to use atomic write:
+commit to db and and push to outbox event table in single transaction 
+
+A separate worker or CDC reads the outbox table and publihes the events to kafka 

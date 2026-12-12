@@ -30,3 +30,26 @@ What all should you know for hld interview:
 4. composite vs non composite , when to use
 5. clustered vs non clustered index, when to use
 6. basic way to create indexes in SQL
+
+Clustered index:
+Actual data is stored in leaf node, only 1 allowed per table 
+
+Very fast for range queries, but expensive writes , ususally used as primary key
+
+CREATE CLUSTERED INDEX idx_id
+ON Employee(id);
+
+Non clustered index:
+they have pointers pointing to the actual data (table rows ). Multiple supported per table 
+
+Usewd when write heavy 
+
+CREATE CLUSTERED INDEX idx_id
+ON Employee(id);
+
+COMPOSITE INDEX:
+CREATE INDEX idx_orders ON Orders(user_id, created_at);
+
+An index can be both composite and clustered, or both composite and non-clustered.
+
+

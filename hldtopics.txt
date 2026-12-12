@@ -42,6 +42,27 @@ LESS IMPORTANT:
 6. Optimistic/pessimistic locking
 7. Flink job [stream processor] ->DONE
 8.Time series db
+9. Temporal
 
 TBD PROBLEMS:
 1. Payment system 
+2. Distributed key value store
+
+REV TRACKER:
+DONE:
+1. bitly
+2. dropbox 
+3. ticketmaster
+4. fb news feed
+5. Tinder
+6. leetcode
+7. whatsapp 
+8. rate limiter
+9. Youtube
+10. fb live comments 
+11.top k yt
+12. uber 
+13.web crawler
+14. add click aggregator 
+15. fb post search
+

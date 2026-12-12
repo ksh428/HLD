@@ -29,7 +29,7 @@ Celebrity problem: celebrity shards are host spots
 
 How to handle them:
 1. Isolate hot keys to dedicated shards
-2. Use compound shard key = {userid:timestamp}
+2. Use compound shard key = {userid:timestamp} or look below section
 
 Cross shard queries: These are expensive
 1. Cache the results
@@ -54,3 +54,33 @@ Split brain problem: now both act as independent masters.
 The way to solve it is introducing another node in between and using it as the source of truth for transcations.
 It will keep an updated state of both the db's and will allow/deny a transaction.
 SAGA is also a soln along with 2PC.
+
+
+DEALING WITH HOT SHARDS:
+
+READ:
+1. read replicas
+2. CDN  
+3. CACHING 
+
+WRITE:
+1. Composite shard key 
+2. Batch writes 
+3. Bucketing (for mewssages,logs and time series systems)
+
+COMPOSITE SHARD KEY:
+
+ORIGINAL:
+shard=(postid)%numshard 
+
+NOW:
+shardkey=postid+"-"+hash(userid)%numshard
+shard=(shardkey)%numshard
+
+But the thing to note here is that it will slow down the reads -> Cache frequently read queries 
+
+BUCKETING:
+partition key: conversationid+month
+sort key: timestamp+messageid 
+
+
