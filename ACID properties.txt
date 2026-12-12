@@ -9,6 +9,13 @@ The transactions must follow all the rules defined by the DBMS and must leave in
 Isolation:
 Concurrent transactions shouldn't interfere in ways that produce incorrect results, this is needed to maintain
 data consistency.
+
+Consistency anolmalies:
+
+Dirty read: Reading data written by another transaction that has not yet committed. [DR ]
+Non-repeatable read: Reading the same row twice within a transaction and getting different values.[NRR]
+Phantom read :Executing the same range query twice and getting a different set of rows.[PR]
+
 There are different Isolation levels:
 Serializable:
 Read Commited:
@@ -19,8 +26,8 @@ Each type solves one of the problems: Phantom reads, Dirty read, Non repeatable 
 From weakest → strongest:
 
 Read Uncommitted → dirty reads possible [everyting possible]
-Read Committed → prevents dirty reads
-Repeatable Read → prevents dirty + non-repeatable reads
+Read Committed → prevents dirty reads [NRR,PR possible]
+Repeatable Read → prevents dirty + non-repeatable reads [PR possible]
 Serializable → transactions behave as if executed one-by-one [solves all problems but slow]
 
 Durability:

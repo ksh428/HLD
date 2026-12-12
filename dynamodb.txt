@@ -15,9 +15,7 @@ Primary key: {partition key}:{sort key}
 
 Examples:
 system      partition key           sort key
-chat app    chat id                 message id (monotonically increasing)
-                                    we can't use timestamp, because chat id: timestamp might not 
-                                    be unique , hence not a pk, so we can maintain the msg id's in increasing order 
+chat app    chat id                 timestamp#messageid
 
 e commerce  user id                 order id (mono increasing)
 

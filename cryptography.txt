@@ -29,3 +29,10 @@ provides data Integrity and autentication [compare hashes]
 Diff b/w signature and encryption:
 Public key enrypts and private key decrypts
 private key signs and public key verifies
+
+Diffie hillman is a key exchange algo rather than an encryption algorithm
+
+2 parties share secret over an insecure comm channel without transmitting the secret itself 
+each party first generate their own private key, and also agree on a public key 
+then they generate a mixed key by combining the 2 keys and share it 
+then they decrypt it using their own private key. and both arrive to the same secret
